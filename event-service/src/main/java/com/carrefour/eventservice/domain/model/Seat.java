@@ -17,10 +17,6 @@ public class Seat {
         this.reserved = reserved;
     }
 
-    public boolean isReserved() {
-        return reserved;
-    }
-
     public void reserve() {
         if (reserved) throw new IllegalStateException("Seat already reserved");
         this.reserved = true;

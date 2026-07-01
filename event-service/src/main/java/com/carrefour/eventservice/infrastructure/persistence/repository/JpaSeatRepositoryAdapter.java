@@ -19,10 +19,9 @@ public class JpaSeatRepositoryAdapter implements SeatRepository {
     }
 
     @Override
-    public Seat save(Seat seat) {
+    public void save(Seat seat) {
         SeatEntity entity = seatMapper.toEntity(seat);
-        SeatEntity saved = jpaSeatRepository.save(entity);
-        return seatMapper.toDomain(saved);
+        jpaSeatRepository.save(entity);
     }
 
     @Override

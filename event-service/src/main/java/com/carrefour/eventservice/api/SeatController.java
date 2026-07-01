@@ -16,12 +16,12 @@ public class SeatController {
     @PostMapping("/{seatId}/reserve")
     public ResponseEntity<Void> reserveSeat(@PathVariable Long seatId, @RequestParam Long eventId) {
         eventService.reserveSeat(eventId, seatId);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/{seatId}/release")
-    public ResponseEntity<Void> releaseSeat(@PathVariable Long seatId) {
-        eventService.releaseSeat(seatId);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<Void> releaseSeat(@PathVariable Long seatId, @RequestParam Long eventId) {
+        eventService.releaseSeat(eventId, seatId);
+        return ResponseEntity.noContent().build();
     }
 }

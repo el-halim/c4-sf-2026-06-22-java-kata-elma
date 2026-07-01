@@ -5,7 +5,7 @@ import com.carrefour.eventservice.domain.model.Event;
 import com.carrefour.eventservice.infrastructure.persistence.entity.EventEntity;
 import org.mapstruct.Mapper;
 
-@Mapper
+@Mapper(componentModel = "spring", uses = SeatMapper.class)
 public interface EventMapper {
     EventDTO toDto(Event event);
     Event toDomain(EventDTO dto);

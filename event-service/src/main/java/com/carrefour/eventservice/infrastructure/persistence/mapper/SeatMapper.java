@@ -3,9 +3,9 @@ package com.carrefour.eventservice.infrastructure.persistence.mapper;
 import com.carrefour.eventservice.api.dto.SeatDTO;
 import com.carrefour.eventservice.domain.model.Seat;
 import com.carrefour.eventservice.infrastructure.persistence.entity.SeatEntity;
-import org.springframework.stereotype.Repository;
+import org.mapstruct.Mapper;
 
-@Repository
+@Mapper(componentModel = "spring")
 public interface SeatMapper {
     SeatDTO toDto(Seat seat);
     Seat toDomain(SeatDTO dto);

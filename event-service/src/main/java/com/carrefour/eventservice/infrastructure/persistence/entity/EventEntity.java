@@ -13,7 +13,7 @@ import java.util.Set;
 @Getter
 @Setter
 public class EventEntity {
-    @Id @GeneratedValue
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String title;
     private String location;
