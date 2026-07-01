@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.carrefour</groupId>
-    <artifactId>event-service</artifactId>
+    <artifactId>eventEntity-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>event-service</name>
-    <description>event-service</description>
+    <name>eventEntity-service</name>
+    <description>eventEntity-service</description>
     <url/>
     <licenses>
         <license/>
@@ -43,6 +43,18 @@
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+            <version>4.1.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>1.6.3</version>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

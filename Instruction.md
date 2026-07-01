@@ -46,7 +46,7 @@ To quickly establish your project's foundation, you can make use of [spring init
 
 #### User Story
 
-> As a customer, I can reserve seats for an event.\
+> As a customer, I can reserve seats for an eventEntity.\
 > Each seat can only be booked by one customer, and events have limited capacity.
 
 #### User Story
