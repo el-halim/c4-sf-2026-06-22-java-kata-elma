@@ -4,5 +4,6 @@ public record EventDTO(
         Long id,
         String title,
         String location,
-        String date
+        String date,
+        Integer availableSeats
 ) {}

@@ -1,29 +1,25 @@
 package com.carrefour.eventservice.domain.model;
 
-
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
+@Builder
 public class Seat {
     private Long id;
     private String seatNumber;
-    private boolean reserved;
-
-    public Seat(Long id, String seatNumber, boolean reserved) {
-        this.id = id;
-        this.seatNumber = seatNumber;
-        this.reserved = reserved;
-    }
+    private SeatStatus status;
 
     public void reserve() {
-        if (reserved) throw new IllegalStateException("Seat already reserved");
-        this.reserved = true;
+        if (status.equals(SeatStatus.RESERVED)) throw new IllegalStateException("Seat already status");
+        if (status.equals(SeatStatus.OCCUPIED)) throw new IllegalStateException("Seat already OCCUPIED");
+        this.status = SeatStatus.RESERVED;
     }
 
     public void release() {
-        this.reserved = false;
+        this.status = SeatStatus.AVAILABLE;
     }
 }
 

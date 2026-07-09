@@ -18,7 +18,8 @@ public class EventEntity {
     private String title;
     private String location;
     private String date;
+    private Integer availableSeats;
 
-    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL,orphanRemoval = true)
     private Set<SeatEntity> seats = new HashSet<>();
 }

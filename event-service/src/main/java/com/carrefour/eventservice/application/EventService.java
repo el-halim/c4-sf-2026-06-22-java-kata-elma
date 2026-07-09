@@ -4,15 +4,18 @@ import com.carrefour.eventservice.api.dto.EventDTO;
 import com.carrefour.eventservice.api.dto.SeatDTO;
 import com.carrefour.eventservice.domain.model.Event;
 import com.carrefour.eventservice.domain.model.Seat;
+import com.carrefour.eventservice.domain.model.SeatStatus;
 import com.carrefour.eventservice.domain.repository.EventRepository;
 import com.carrefour.eventservice.domain.repository.SeatRepository;
 import com.carrefour.eventservice.domain.service.EventDomainService;
+import com.carrefour.eventservice.infrastructure.persistence.entity.EventEntity;
 import com.carrefour.eventservice.infrastructure.persistence.mapper.EventMapper;
 import com.carrefour.eventservice.infrastructure.persistence.mapper.SeatMapper;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 @Service
 @Transactional
@@ -42,6 +45,16 @@ public class EventService {
 
     public EventDTO createEvent(EventDTO eventDTO) {
         Event event = eventMapper.toDomain(eventDTO);
+        for (int i = 1; i <= eventDTO.availableSeats(); i++) {
+            Seat seat = Seat.builder()
+                    .seatNumber("S" + i)
+                    .status(SeatStatus.AVAILABLE)
+                    .build();
+
+            event.addSeat(seat);
+        }
+
+
         Event saved = eventRepository.save(event);
         return eventMapper.toDto(saved);
     }
@@ -78,10 +91,10 @@ public class EventService {
                 .orElseThrow(() -> new IllegalArgumentException(SEATNOTFOUND));
 
         if (eventDomainService.canReserveSeat(event, seat)) {
-            seat.reserve(); // logique métier dans l’entité Seat
+            seat.reserve();
             seatRepository.save(seat);
         } else {
-            throw new IllegalStateException("Seat cannot be reserved");
+            throw new IllegalStateException("Seat cannot be status");
         }
     }
 
@@ -91,11 +104,11 @@ public class EventService {
         Seat seat = seatRepository.findById(seatId)
                 .orElseThrow(() -> new IllegalArgumentException(SEATNOTFOUND));
 
-        if (seat.isReserved()) {
+        if (!seat.getStatus().equals(SeatStatus.AVAILABLE)) {
             seat.release();
             seatRepository.save(seat);
         } else {
-            throw new IllegalStateException("Seat is not reserved, cannot release");
+            throw new IllegalStateException("Seat is not status, cannot release");
         }
     }
 

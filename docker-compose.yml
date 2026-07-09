@@ -1,26 +1,30 @@
 version: '3.9'
 
 services:
-
   postgres-event:
-
     image: postgres:17
-
     container_name: postgres-event
-
-    restart: always
-
     environment:
       POSTGRES_DB: event_db
       POSTGRES_USER: event_user
       POSTGRES_PASSWORD: event_password
-
     ports:
       - "5432:5432"
-
     volumes:
       - postgres_event_data:/var/lib/postgresql/data
 
-volumes:
+  postgres-reservation:
+    image: postgres:17
+    container_name: postgres-reservation
+    environment:
+      POSTGRES_DB: reservation_db
+      POSTGRES_USER: reservation_user
+      POSTGRES_PASSWORD: reservation_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_reservation_data:/var/lib/postgresql/data
 
+volumes:
   postgres_event_data:
+  postgres_reservation_data:
